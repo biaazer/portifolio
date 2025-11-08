@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="contato.css">
+</head>
+<body>
+    <!-- Botão de dark mode -->
+    <label>
+        <input type="checkbox" id="check" onclick="darkmode()">
+        <span></span>
+    </label>
+
+    <!-- Título -->
+    <div class="tituloc">
+        <img src="Group 9 (2).png" alt="Título Contato">
+    </div>
+
+    <!-- Conteúdo principal -->
+    <main class="container">
+        <!-- Formulário -->
+        <div class="formulario">
+            <h2>Fale Comigo</h2>
+            <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <input type="text" name="nome" placeholder="Seu nome" required>
+                <input type="telefone" name="telefone" placeholder="Seu telefone" required>
+                <input type="email" name="email" placeholder="Seu e-mail" required>
+                <textarea name="message" placeholder="Escreva sua mensagem..." required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Informações -->
+        <div class="info">
+            <p><strong>Nome:</strong> Beatriz Almeida Azer Araujo</p>
+            <p><strong>Telefone:</strong> (31) 99667-6712</p>
+            <p><strong>E-mail:</strong> biaazeraraujo@gmail.com</p>
+        </div>
+    </main>
+
+    <!-- Botão de voltar -->
+    <div class="botao">
+        <a href="index.html">
+            <img src="image 8.png" alt="Voltar">
+        </a>
+    </div>
+
+    <script src="portifolio.js"></script>
+</body>
+</html>

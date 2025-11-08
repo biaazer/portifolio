@@ -1,0 +1,439 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Silkscreen", sans-serif;
+  background-color: white;
+  color: black;
+  transition: background-color 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+body.dark {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+body.dark .open-modal {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+body.dark .modal-content {
+  background-color: #121212;
+}
+
+body.dark .titulo,
+body.dark .botao {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ======= BOTÃO DARK MODE ======= */
+label {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  margin: 30px;
+  display: inline-block;
+}
+
+input[type="checkbox"] {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  opacity: 0;
+  z-index: 2;
+}
+
+span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50px;
+  background-color: black;
+  transition: 0.5s;
+  display: inline-block;
+}
+
+span::before {
+  content: "";
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background-color: white;
+  position: absolute;
+  transition: 0.5s;
+  left: 0;
+  top: 0;
+}
+
+body.dark .img{
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ====== CONTAINER GERAL ====== */
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ====== TÍTULO ====== */
+.titulopro img {
+  width: 50%;
+  max-width: 450px;
+  height: auto;
+  margin: 50px auto 30px auto;
+  display: block;
+}
+
+/* ====== ESTANTE ====== */
+.estante img {
+  width: 80%;
+  max-width: 900px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ====== LIVROS ====== */
+.livro1, .livro2, .livro3, .trofeu, .github {
+  position: absolute;
+  transform: translateX(-50%);
+  transition: transform 0.3s;
+}
+
+.livro1 img,
+.livro2 img,
+.livro3 img,
+.trofeu img,
+.github img {
+  width: 120px;
+  height: auto;
+  transition: transform 0.3s;
+}
+
+.livro1 img:hover,
+.livro2 img:hover,
+.livro3 img:hover,
+.trofeu img:hover,
+.github img:hover {
+  transform: scale(1.1);
+}
+
+/* ====== CLIQUE TEXTO ====== */
+.clique {
+  font-family: "Silkscreen", sans-serif;
+  color: black;
+  text-align: center;
+  margin-top: 100px;
+}
+
+/* ====== BOTÃO VOLTAR ====== */
+.botao {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.botao img {
+  width: 90px;
+  height: auto;
+  transition: transform 0.3s;
+}
+
+.botao img:hover {
+  transform: scale(1.1);
+}
+
+/* ====== POSICIONAMENTO NO PC ====== */
+@media (min-width: 901px) {
+  .container {
+    height: 90vh;
+  }
+
+  .estante img {
+    width: 480px;
+  }
+
+  .livro1 { top: 30%; left: 55%; }
+  .trofeu  { top: 30%; left: 45%; }
+  .livro2 { top: 60%; left: 55%; }
+  .livro3 { top: 60%; left: 45%; }
+  .github { top: 90%; left: 45%; }
+
+  .livro1 img,
+  .livro2 img,
+  .livro3 img,
+  .trofeu img,
+  .github img {
+    width: 100px;
+  }
+}
+
+/* ====== RESPONSIVO PARA CELULAR ====== */
+@media (max-width: 900px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .estante img {
+    width: 90%;
+    margin: 20px auto;
+  }
+
+  .livro1,
+  .trofeu,
+  .livro2,
+  .livro3,
+  .github {
+    position: static;
+    transform: none;
+    margin: 15px 0;
+  }
+
+  .livro1 img,
+  .livro2 img,
+  .livro3 img,
+  .trofeu img,
+  .github img {
+    width: 150px;
+  }
+
+  .clique {
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+  font-family: "Silkscreen", sans-serif;
+  background-color: white;
+  color: black;
+  transition: background-color 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+/* ===== DARK MODE ===== */
+body.dark {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+/* Inverte imagens e botões no modo escuro */
+body.dark .titulopro,
+body.dark .botao,
+body.dark .estante img,
+body.dark .livro1 img,
+body.dark .livro2 img,
+body.dark .livro3 img,
+body.dark .trofeu img,
+body.dark .github img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ===== BOTÃO DARK MODE ===== */
+label {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  margin: 30px;
+  display: inline-block;
+}
+
+input[type="checkbox"] {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  opacity: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50px;
+  background-color: bisque;
+  transition: 0.5s;
+  display: inline-block;
+  position: relative;
+}
+
+span::before {
+  content: "";
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background-color: white;
+  position: absolute;
+  transition: 0.5s;
+  left: 0;
+  top: 0;
+}
+
+/* Estado ativado (checked) */
+input:checked + span {
+  background-color: darkslategrey;
+}
+
+input:checked + span::before {
+  left: 50%;
+  background-color: black;
+}
+
+/* ===== CONTAINER GERAL ===== */
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ===== TÍTULO ===== */
+.titulopro img {
+  width: 50%;
+  max-width: 450px;
+  height: auto;
+  margin: 50px auto 30px auto;
+  display: block;
+}
+
+/* ===== ESTANTE ===== */
+.estante img {
+  width: 80%;
+  max-width: 900px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ===== LIVROS E TROFÉU ===== */
+.livro1, .livro2, .livro3, .trofeu, .github {
+  position: absolute;
+  transform: translateX(-50%);
+  transition: transform 0.3s;
+}
+
+.livro1 img,
+.livro2 img,
+.livro3 img,
+.trofeu img,
+.github img {
+  width: 120px;
+  height: auto;
+  transition: transform 0.3s;
+}
+
+.livro1 img:hover,
+.livro2 img:hover,
+.livro3 img:hover,
+.trofeu img:hover,
+.github img:hover {
+  transform: scale(1.1);
+}
+
+/* ===== TEXTO "CLIQUE NOS LIVROS" ===== */
+.clique {
+  font-family: "Silkscreen", sans-serif;
+  color: black;
+  text-align: center;
+  margin-top: 100px;
+}
+
+body.dark .clique {
+  color: #f1f1f1;
+}
+
+/* ===== BOTÃO VOLTAR ===== */
+.botao {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.botao img {
+  width: 90px;
+  height: auto;
+  transition: transform 0.3s;
+}
+
+.botao img:hover {
+  transform: scale(1.1);
+}
+
+/* ===== POSICIONAMENTO NO PC ===== */
+@media (min-width: 901px) {
+  .container {
+    height: 90vh;
+  }
+
+  .estante img {
+    width: 480px;
+  }
+
+  .livro1 { top: 30%; left: 55%; }
+  .trofeu  { top: 30%; left: 45%; }
+  .livro2 { top: 60%; left: 55%; }
+  .livro3 { top: 60%; left: 45%; }
+  .github { top: 90%; left: 45%; }
+
+  .livro1 img,
+  .livro2 img,
+  .livro3 img,
+  .trofeu img,
+  .github img {
+    width: 100px;
+  }
+}
+
+/* ===== RESPONSIVO CELULAR ===== */
+@media (max-width: 900px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .estante img {
+    width: 90%;
+    margin: 20px auto;
+  }
+
+  .livro1,
+  .trofeu,
+  .livro2,
+  .livro3,
+  .github {
+    position: static;
+    transform: none;
+    margin: 15px 0;
+  }
+
+  .livro1 img,
+  .livro2 img,
+  .livro3 img,
+  .trofeu img,
+  .github img {
+    width: 150px;
+  }
+
+  .clique {
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+}
